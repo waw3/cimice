@@ -39,10 +39,10 @@
     "lint": "eslint src",
     "test": "mocha --compilers js:babel-core/register --recursive ./test/*.js",
     "test:dev": "mocha --compilers js:babel-core/register --recursive -R min -w ./test/*.js",
-    "build": "WEBPACK_ENV=prod && npm run test && webpack && npm run build:doc",
-    "build:doc": "documentation build src/main.js -o ./docs -f html",
+    "build": "node init && WEBPACK_ENV=prod && npm run test && webpack && npm run build:doc",
+    "build:doc": "node init && documentation build src/main.js -o ./docs -f html",
     "cover": "babel-node ./node_modules/istanbul/lib/cli cover node_modules/.bin/_mocha -- --compilers js:babel-core/register --recursive -R spec ./test/*.js",
-    "dev": "WEBPACK_ENV=dev ./node_modules/.bin/webpack-dev-server --progress --colors"
+    "dev": "node init && WEBPACK_ENV=dev ./node_modules/.bin/webpack-dev-server --progress --colors"
   },
   "dependencies": {
     "js-base64": "^2.1.9"
